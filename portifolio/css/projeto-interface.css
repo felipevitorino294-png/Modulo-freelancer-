@@ -1,0 +1,372 @@
+/* ============================================
+   VARIÁVEIS DE CORES & TEMAS (LIGHT E DARK)
+   ============================================ */
+:root {
+    /* Modo Padrão (White/Light) */
+    --bg-body: #F5F4EF;
+    --bg-section: #ffffff;
+    --bg-details: #F5F4EF;
+    --text-main: #1A1A2E;
+    --text-body: #333333;
+    --text-muted: #666666;
+    --border-color: rgba(0, 0, 0, 0.04);
+    --dashed-border: #b5b3a8;
+    
+    /* Exibe a logo clara e esconde a escura */
+    --logo-light-display: block;
+    --logo-dark-display: none;
+}
+
+/* Alterado para dar suporte caso a classe .dark fique no <html> ou no <body> */
+.dark, .dark body {
+    /* Modo Escuro (Dark) */
+    --bg-body: #0f1021;
+    --bg-section: #17182f;
+    --bg-details: #1f2036;
+    --text-main: rgba(255, 184, 0, .85); /* Tom amarelo JoBee */
+    --text-body: #F5F4EF; 
+    --text-muted: #b5b3a8;
+    --border-color: rgba(255, 184, 0, 0.15);
+    --dashed-border: rgba(255, 184, 0, 0.55);
+
+    /* Inverte a exibição das logos no escuro */
+    --logo-light-display: none;
+    --logo-dark-display: block;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 40px 0;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ============================================
+   HEADER & LOGOS
+   ============================================ */
+.header-portfolio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.logo-container {
+    max-width: 150px; 
+    height: auto;
+}
+
+.logo-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.logo-light { display: var(--logo-light-display); }
+.logo-dark { display: var(--logo-dark-display); }
+
+/* ============================================
+   TIPOGRAFIA
+   ============================================ */
+.display {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-main);
+    margin-bottom: 32px;
+    position: relative;
+    display: inline-block;
+}
+
+.display::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: #FFB800;
+    border-radius: 2px;
+}
+
+.h2-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+.h3-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.body-text {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+
+.muted {
+    font-size: 14px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Caixa de escrita para o "Sobre Mim" */
+.input-container {
+    background: var(--bg-section);
+    border: 2px dashed var(--dashed-border);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 120px;
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+}
+
+/* Menu de Seleção de Estados do Brasil */
+.state-select {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-main);
+    background-color: var(--bg-section);
+    border: 1px solid var(--dashed-border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.state-select:focus {
+    border-color: #534AB7;
+    box-shadow: 0 0 0 2px rgba(83, 74, 183, 0.15);
+}
+
+/* ============================================
+   SEÇÕES E CARDS
+   ============================================ */
+.section {
+    background: var(--bg-section);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    border: 1px solid var(--border-color);
+    margin-bottom: 32px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.about-grid {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.about-content {
+    flex: 2;
+}
+
+.about-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    background: var(--bg-details);
+    padding: 20px;
+    border-radius: 12px;
+    transition: background 0.3s ease;
+}
+
+.about-avatar {
+    flex: 1;
+    min-width: 250px;
+}
+
+.avatar-card {
+    background: linear-gradient(135deg, #FFB800 0%, #EF9F27 100%);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #1A1A2E;
+}
+
+.avatar-emoji {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+/* Habilidades */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.skill-item {
+    background: var(--bg-section);
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: background 0.3s ease;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.skill-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.skill-percentage {
+    font-size: 13px;
+    color: #534AB7;
+    font-weight: 700;
+}
+
+/* Corrigido o seletor dark para a porcentagem */
+.dark .skill-percentage {
+    color: #FFB800; 
+}
+
+.progress-bar {
+    background: #E8E8E8;
+    height: 8px;
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.dark .progress-bar {
+    background: #33334d;
+}
+
+.progress {
+    background: #534AB7;
+    height: 100%;
+    border-radius: 100px;
+}
+
+.dark .progress {
+    background: #FFB800; 
+}
+
+.soft-skill-item {
+    background: var(--bg-section);
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: background 0.3s ease;
+}
+
+/* Certificações */
+.certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.cert-card {
+    background: var(--bg-details);
+    border-radius: 12px;
+    padding: 24px;
+    border: 2px dashed transparent;
+    transition: all 0.3s ease;
+}
+
+.cert-card.empty-card {
+    border-color: var(--dashed-border);
+    background: var(--bg-section);
+}
+
+.cert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+}
+
+.dark .cert-card:hover {
+    box-shadow: 0 8px 16px rgba(255,184,0,0.05);
+}
+
+.issuer {
+    font-size: 14px;
+    color: #534AB7;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.dark .issuer {
+    color: #FFB800;
+}
+
+.date {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+/* ============================================
+   ELEMENTOS EM EDIÇÃO (UX REFORÇADA)
+   ============================================ */
+[contenteditable="true"] {
+    outline: none;
+    transition: background 0.15s, box-shadow 0.15s;
+}
+
+[contenteditable="true"]:hover {
+    background: rgba(255, 184, 0, 0.08);
+    border-radius: 4px;
+}
+
+[contenteditable="true"]:focus {
+    background: rgba(255, 184, 0, 0.12);
+    box-shadow: 0 0 0 2px #FFB800;
+    border-radius: 4px;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+@media (max-width: 968px) {
+    .about-grid {
+        flex-direction: column;
+    }
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-avatar {
+        width: 100%;
+    }
+}

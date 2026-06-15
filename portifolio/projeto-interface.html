@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel JoBee - Módulo Freelancer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            // Ativa o modo escuro baseado em uma classe no HTML
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        jobee: {
+                            yellow: '#FFB800',
+                            night: '#1A1A2E',
+                            violet: '#534AB7',
+                            white: '#F5F4EF',
+                            honey: '#EF9F27',
+                            teal: '#1D9E75',
+                            danger: '#dc3545',
+                            darkBg: '#0f1021',
+                            darkCard: '#17182f'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-jobee-white dark:bg-jobee-darkBg font-sans text-jobee-night dark:text-gray-200 antialiased min-h-screen py-8 transition-colors duration-300">
+
+    <div class="fixed top-6 right-6 z-50">
+        <button type="button" onclick="toggleTheme()" class="bg-jobee-night dark:bg-white text-white dark:text-jobee-night p-3 rounded-full shadow-lg hover:scale-105 transition active:scale-95 flex items-center justify-center border border-gray-700 dark:border-gray-200" title="Alternar Tema">
+            <i data-lucide="sun" id="theme-icon-sun" class="w-5 h-5 block dark:hidden text-jobee-yellow"></i>
+            <i data-lucide="moon" id="theme-icon-moon" class="w-5 h-5 hidden dark:block text-jobee-violet"></i>
+        </button>
+    </div>
+
+    <div class="max-w-5xl mx-auto p-6 space-y-8">
+        
+        <header class="bg-jobee-night dark:bg-[#0c0d19] text-white p-6 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-4 shadow-md border dark:border-gray-800">
+            <div class="flex items-center gap-4">
+                <div class="bg-jobee-yellow dark:bg-transparent p-2.5 rounded-xl flex items-center justify-center w-12 h-12 select-none">
+                    <img src="logo-branca.jpeg" alt="JoBee Logo" class="w-full h-full object-contain block dark:hidden">
+    
+                    <img src="logo-preta.jpeg" alt="JoBee Logo" class="w-full h-full object-contain hidden dark:block">
+                    </div>
+                <div>
+                    <h1 class="text-[26px] font-semibold tracking-tight leading-tight dark:text-jobee-yellow">Painel de Edição de Dados</h1>
+                    <p class="text-[13px] text-gray-400 font-normal mt-1">JOBEE · PORTFÓLIO E PERFIL ESTRUTURADO</p>
+                </div>
+            </div>
+            
+            <div class="bg-jobee-violet/10 border border-jobee-violet/30 text-white rounded-xl p-3 flex items-center gap-2 max-w-xs backdrop-blur-sm">
+                <i data-lucide="cpu" class="w-5 h-5 text-jobee-yellow shrink-0"></i>
+                <span class="text-[13px] leading-snug"><strong>Gatilho:</strong> Alterações disparam o <em class="text-jobee-yellow">Recalcular Score para 'IA Match'</em>.</span>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <section class="bg-white dark:bg-jobee-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800/60 flex flex-col justify-between space-y-6 transition-colors duration-300">
+                <div>
+                    <div class="flex items-center gap-2 mb-6 text-jobee-violet dark:text-jobee-yellow">
+                        <i data-lucide="user" class="w-6 h-6"></i>
+                        <h2 class="text-[20px] font-semibold tracking-tight">Sobre Mim & Dados de Acesso</h2>
+                    </div>
+
+                    <form id="profileForm" class="space-y-4">
+                        <div>
+                            <label class="block text-[15px] font-medium mb-1">Nome Completo</label>
+                            <input type="text" id="profileName" placeholder="Ex: Felipe Rosa Vitorino" class="w-full px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[14px] dark:text-white">
+                        </div>
+
+                        <div>
+                            <label class="block text-[15px] font-medium mb-1">Sua História / Biografia</label>
+                            <textarea id="profileBio" placeholder="Nos conte sobre você... Sua história, interesses e objetivos profissionais." class="w-full h-24 px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[14px] dark:text-white resize-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[15px] font-medium mb-1">Formação</label>
+                                <input type="text" id="profileEducation" placeholder="Ex: Engenharia de Software" class="w-full px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[14px] dark:text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[15px] font-medium mb-1">Foco Principal</label>
+                                <input type="text" id="profileFocus" placeholder="Ex: Python, Django, Front-end" class="w-full px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[14px] dark:text-white">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[15px] font-medium mb-1">Celular</label>
+                                <input type="text" id="tel" placeholder="(00) 00000-0000" maxlength="15" class="w-full px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[14px] dark:text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[15px] font-medium mb-1">Estado</label>
+                                <select id="profileState" class="w-full px-3 py-2 bg-jobee-white/40 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[14px] text-gray-500 dark:text-gray-300">
+                                    <option value="" disabled selected>Selecione seu estado...</option>
+                                    <option value="RJ">Rio de Janeiro (RJ)</option>
+                                    <option value="SP">São Paulo (SP)</option>
+                                    <option value="MG">Minas Gerais (MG)</option>
+                                    <option value="PR">Paraná (PR)</option>
+                                    <option value="SC">Santa Catarina (SC)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-100 dark:border-gray-800 pt-4">
+                            <h3 class="text-[15px] font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4 text-jobee-violet dark:text-jobee-yellow"></i> Credenciais de Acesso</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[13px] text-gray-500 font-medium mb-1">Nome de Usuário</label>
+                                    <input type="text" id="profileUsername" placeholder="Crie seu @usuario" class="w-full px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[14px] dark:text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-[13px] text-gray-500 font-medium mb-1">E-mail</label>
+                                    <input type="email" id="profileEmail" placeholder="seuemail@exemplo.com" class="w-full px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[14px] dark:text-white">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="pt-6 border-t border-gray-100 dark:border-gray-800 mt-6">
+                    <button type="button" onclick="saveProfile()" class="w-full bg-jobee-yellow hover:bg-jobee-honey text-jobee-night font-semibold py-2.5 px-4 rounded-xl transition text-[14px] shadow-sm flex items-center justify-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4"></i> Salvar Alterações de Perfil
+                    </button>
+                </div>
+            </section>
+
+            <div class="space-y-8">
+                
+                <section class="bg-white dark:bg-jobee-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800/60 flex flex-col justify-between transition-colors duration-300">
+                    <div>
+                        <div class="flex items-center gap-2 mb-6 text-jobee-violet dark:text-jobee-yellow">
+                            <i data-lucide="folder-git-2" class="w-6 h-6"></i>
+                            <h2 class="text-[20px] font-semibold tracking-tight">Atualizar Portfólio</h2>
+                        </div>
+
+                        <form id="portfolioForm" class="space-y-4">
+                            <div>
+                                <label class="block text-[15px] font-medium mb-1">Link do Projeto</label>
+                                <input type="url" id="projLink" placeholder="https://github.com/seu-usuario/seu-projeto" class="w-full px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[15px] dark:text-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-[15px] font-medium mb-1">Título do Projeto</label>
+                                <input type="text" id="projTitle" placeholder="Ex: API de Agendamentos com Django" class="w-full px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[15px] dark:text-white">
+                            </div>
+
+                            <div class="border-t border-gray-100 dark:border-gray-800 pt-4">
+                                <label class="block text-[15px] font-medium mb-2">Vincular projeto às Habilidades (Skills)</label>
+                                
+                                <div id="tagContainer" class="flex flex-wrap gap-2 mb-3"></div>
+                                
+                                <select id="skillSelect" onchange="addTag(this)" class="w-full px-3 py-2 bg-jobee-white/40 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-violet dark:focus:ring-jobee-yellow text-[13px] text-gray-600 dark:text-gray-300">
+                                    <option value="" disabled selected>Escolha as tecnologias do projeto...</option>
+                                    <option value="Python Pro">Python Pro</option>
+                                    <option value="Django Framework">Django Framework</option>
+                                    <option value="Tailwind Pro">Tailwind Pro</option>
+                                    <option value="HTML5 & CSS3">HTML5 & CSS3</option>
+                                    <option value="Git & GitHub">Git & GitHub</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="pt-6 border-t border-gray-100 dark:border-gray-800 mt-6">
+                        <button type="button" onclick="saveProject()" class="w-full bg-jobee-violet hover:bg-opacity-95 text-white font-semibold py-2.5 px-4 rounded-xl transition text-[14px] shadow-sm flex items-center justify-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Adicionar projeto ao Portfólio
+                        </button>
+                    </div>
+                </section>
+
+                <section class="bg-white dark:bg-jobee-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800/60 flex flex-col justify-between transition-colors duration-300">
+                    <div>
+                        <div class="flex items-center gap-2 mb-6 text-jobee-teal dark:text-jobee-yellow">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                            <h2 class="text-[20px] font-semibold tracking-tight">Cadastrar Certificação</h2>
+                        </div>
+
+                        <form id="certForm" class="space-y-4">
+                            <div>
+                                <label class="block text-[15px] font-medium mb-1">Nome da Certificação</label>
+                                <input type="text" id="certName" placeholder="Ex: Formação Python Programador " class="w-full px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-teal dark:focus:ring-jobee-yellow text-[15px] dark:text-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-[15px] font-medium mb-1">URL de Verificação</label>
+                                <input type="url" id="certUrl" placeholder="https://valida.instituicao.com/codigo123" class="w-full px-3 py-2 bg-jobee-white/30 dark:bg-jobee-darkBg/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-jobee-teal dark:focus:ring-jobee-yellow text-[15px] dark:text-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-[15px] font-medium mb-2">Definir nível com base nesta conquista</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-center cursor-pointer hover:bg-jobee-white dark:hover:bg-jobee-darkBg block transition">
+                                        <input type="radio" name="level" value="junior" class="sr-only">
+                                        <span class="text-[13px] font-medium text-gray-600 dark:text-gray-400 block">Junior</span>
+                                    </label>
+                                    <label class="border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-center cursor-pointer hover:bg-jobee-white dark:hover:bg-jobee-darkBg block transition">
+                                        <input type="radio" name="level" value="pleno" class="sr-only">
+                                        <span class="text-[13px] font-medium text-gray-600 dark:text-gray-400 block">Pleno</span>
+                                    </label>
+                                    <label class="border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-center cursor-pointer hover:bg-jobee-white dark:hover:bg-jobee-darkBg block transition">
+                                        <input type="radio" name="level" value="senior" class="sr-only">
+                                        <span class="text-[13px] font-medium text-gray-600 dark:text-gray-400 block">Senior</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="pt-6 border-t border-gray-100 dark:border-gray-800 mt-6 space-y-2">
+                        <button type="button" onclick="saveCertificate()" class="w-full bg-jobee-teal hover:bg-opacity-90 text-white font-semibold py-2.5 px-4 rounded-xl transition text-[14px] shadow-sm flex items-center justify-center gap-2">
+                            <i data-lucide="file-check" class="w-4 h-4"></i> Salvar Certificação no Perfil
+                        </button>
+                        <p class="text-[12px] text-center text-gray-400 font-normal">Atualiza automaticamente as badges de validação do banco de dados</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+        
+        <footer class="text-center text-[12px] text-gray-400 pt-4 border-t border-gray-200 dark:border-gray-800 flex justify-between items-center">
+            <span>JoBee Platform © 2026</span>
+            <span class="bg-jobee-night text-white px-3 py-1 rounded-full text-[12px] font-medium">Módulo Freelancer v1.4</span>
+        </footer>
+
+    </div>
+
+    <script>
+        // Inicializa ícones do Lucide
+        lucide.createIcons();
+
+        // ===================================
+        // 0. LOGICA DE TEMA CLARO E ESCURO
+        // ===================================
+        const htmlElement = document.documentElement;
+        const STORAGE_KEY = 'themeJoBeePanel';
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                htmlElement.classList.add('dark');
+            } else {
+                htmlElement.classList.remove('dark');
+            }
+            localStorage.setItem(STORAGE_KEY, theme);
+        }
+
+        function getInitialTheme() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'dark' || saved === 'light') return saved;
+            return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        // Executa imediatamente ao carregar
+        applyTheme(getInitialTheme());
+
+        function toggleTheme() {
+            const isDark = htmlElement.classList.contains('dark');
+            applyTheme(isDark ? 'light' : 'dark');
+        }
+
+        // ===================================
+        // 1. MÁSCARA DE TELEFONE
+        // ===================================
+        const telInput = document.getElementById('tel');
+        if(telInput) {
+            telInput.addEventListener('input', (e) => {
+                let val = e.target.value.replace(/\D/g, '');
+                if (val.length > 0) {
+                    val = val.replace(/^(\d{2})(\d)/g, '($1) $2');
+                    val = val.replace(/(\d{5})(\d)/, '$1-$2');
+                }
+                e.target.value = val;
+            });
+        }
+
+        // ===================================
+        // 2. CONTROLE DOS RADIOS DE NÍVEL
+        // ===================================
+        const radioLabels = document.querySelectorAll('input[name="level"]');
+        radioLabels.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                radioLabels.forEach(r => {
+                    const container = r.parentElement;
+                    container.className = "border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-center cursor-pointer hover:bg-jobee-white dark:hover:bg-jobee-darkBg block transition";
+                    container.querySelector('span').className = "text-[13px] font-medium text-gray-600 dark:text-gray-400 block";
+                });
+                if (e.target.checked) {
+                    const activeContainer = e.target.parentElement;
+                    activeContainer.className = "border-2 border-jobee-violet dark:border-jobee-yellow bg-jobee-violet/5 dark:bg-jobee-yellow/5 rounded-xl p-2.5 text-center cursor-pointer block transition";
+                    activeContainer.querySelector('span').className = "text-[13px] font-semibold text-jobee-violet dark:text-jobee-yellow block";
+                }
+            });
+        });
+
+        // ===================================
+        // 3. ADICIONAR E REMOVER TAGS
+        // ===================================
+        const selectedSkills = new Set();
+        function addTag(selectElement) {
+            const skill = selectElement.value;
+            if (!skill || selectedSkills.has(skill)) return;
+
+            selectedSkills.add(skill);
+            const container = document.getElementById('tagContainer');
+
+            const tag = document.createElement('span');
+            tag.className = "inline-flex items-center gap-1 bg-jobee-night dark:bg-jobee-violet text-white text-[12px] font-medium px-3 py-1 rounded-full";
+            tag.setAttribute('data-skill', skill);
+            tag.innerHTML = `${skill} <button type="button" onclick="removeTag('${skill}')" class="text-jobee-yellow ml-1 hover:text-white">&times;</button>`;
+            
+            container.appendChild(tag);
+            selectElement.value = "";
+        }
+
+        function removeTag(skill) {
+            selectedSkills.delete(skill);
+            const tagElement = document.querySelector(`[data-skill="${skill}"]`);
+            if (tagElement) tagElement.remove();
+        }
+
+// ===================================
+        // 4. PERSISTÊNCIA DE FORMULÁRIOS
+        // ===================================
+        function saveProfile() {
+            const profileData = {
+                nome: document.getElementById('profileName').value,
+                biografia: document.getElementById('profileBio').value,
+                formacao: document.getElementById('profileEducation').value,
+                foco: document.getElementById('profileFocus').value,
+                celular: document.getElementById('tel').value,
+                estado: document.getElementById('profileState').value,
+                usuario: document.getElementById('profileUsername').value,
+                email: document.getElementById('profileEmail').value
+            };
+
+            if (!profileData.nome || !profileData.email) {
+                alert('⚠️ Por favor, preencha pelo menos os campos Nome e E-mail.');
+                return;
+            }
+
+            // Simulando o salvamento no banco de dados / LocalStorage
+            localStorage.setItem('jobee_profile', JSON.stringify(profileData));
+            
+            console.log('Dados do Perfil Salvos:', profileData);
+            alert('🚀 Alterações de perfil salvas! O Score para o IA Match foi recalculado.');
+        }
+
+        function saveProject() {
+            const projLink = document.getElementById('projLink').value;
+            const projTitle = document.getElementById('projTitle').value;
+            const skills = Array.from(selectedSkills);
+
+            if (!projLink || !projTitle) {
+                alert('⚠️ Preencha o link e o título do projeto antes de adicionar.');
+                return;
+            }
+
+            const projectData = {
+                link: projLink,
+                titulo: projTitle,
+                tecnologias: skills
+            };
+
+            // Simulando o envio/salvamento do portfólio
+            let currentPortfolio = JSON.parse(localStorage.getItem('jobee_portfolio')) || [];
+            currentPortfolio.push(projectData);
+            localStorage.setItem('jobee_portfolio', JSON.stringify(currentPortfolio));
+
+            console.log('Projeto adicionado:', projectData);
+            alert('📂 Projeto adicionado com sucesso ao seu portfólio JoBee!');
+
+            // Limpa o formulário de portfólio após salvar
+            document.getElementById('portfolioForm').reset();
+            document.getElementById('tagContainer').innerHTML = '';
+            selectedSkills.clear();
+        }
+
+        function saveCertificate() {
+            const certName = document.getElementById('certName').value;
+            const certUrl = document.getElementById('certUrl').value;
+            const selectedRadio = document.querySelector('input[name="level"]:checked');
+            
+            if (!certName || !certUrl) {
+                alert('⚠️ Insira o nome da certificação e a URL de validação.');
+                return;
+            }
+
+            if (!selectedRadio) {
+                alert('⚠️ Selecione o nível (Junior, Pleno ou Senior) com base nesta conquista.');
+                return;
+            }
+
+            const certData = {
+                nome: certName,
+                url: certUrl,
+                nivel: selectedRadio.value
+            };
+
+            // Simulando salvamento das certificações
+            let currentCerts = JSON.parse(localStorage.getItem('jobee_certifications')) || [];
+            currentCerts.push(certData);
+            localStorage.setItem('jobee_certifications', JSON.stringify(currentCerts));
+
+            console.log('Certificação cadastrada:', certData);
+            alert(`🏅 Certificação salva! Seu nível foi atualizado para [${certData.nivel.toUpperCase()}] no banco de dados.`);
+
+            // Limpa o formulário de certificações e restaura os estilos dos botões de rádio
+            document.getElementById('certForm').reset();
+            const radioLabels = document.querySelectorAll('input[name="level"]');
+            radioLabels.forEach(r => {
+                const container = r.parentElement;
+                container.className = "border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-center cursor-pointer hover:bg-jobee-white dark:hover:bg-jobee-darkBg block transition";
+                container.querySelector('span').className = "text-[13px] font-medium text-gray-600 dark:text-gray-400 block";
+            });
+        }
+
+        // Recupera os dados do perfil se já existirem no LocalStorage ao carregar a página
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedProfile = localStorage.getItem('jobee_profile');
+            if (savedProfile) {
+                const data = JSON.parse(savedProfile);
+                if(document.getElementById('profileName')) document.getElementById('profileName').value = data.nome || '';
+                if(document.getElementById('profileBio')) document.getElementById('profileBio').value = data.biografia || '';
+                if(document.getElementById('profileEducation')) document.getElementById('profileEducation').value = data.formacao || '';
+                if(document.getElementById('profileFocus')) document.getElementById('profileFocus').value = data.foco || '';
+                if(document.getElementById('tel')) document.getElementById('tel').value = data.celular || '';
+                if(document.getElementById('profileState')) document.getElementById('profileState').value = data.estado || '';
+                if(document.getElementById('profileUsername')) document.getElementById('profileUsername').value = data.usuario || '';
+                if(document.getElementById('profileEmail')) document.getElementById('profileEmail').value = data.email || '';
+            }
+        });
+    </script>
+</body>
+</html>
